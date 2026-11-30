@@ -90,6 +90,28 @@
   .mseg{display:inline-flex;border-radius:999px;background:rgba(128,128,128,.22);padding:3px;gap:2px}.mseg button{border:0;background:transparent;color:inherit;font:inherit;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer}.mseg button.on{background:#fff;color:#111}
   .mk-wrap{position:relative;touch-action:none;margin:10px 0;border-radius:12px;overflow:hidden;background:#222}.mk-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair}
   .dimrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dimrow input{width:100%;padding:10px 8px;font-size:13px}
+.measured{margin-top:18px}.measured h4,.metrics h4{font-size:15px;margin:0 0 10px}.measured h4 small{font-weight:400;opacity:.6;font-size:12px}
+  .mbar{display:flex;height:22px;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}.mbar i{display:block}
+  .mlist{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;opacity:.85}.mlist span,.pmrow{display:inline-flex;align-items:center;gap:6px}
+  .mlist i,.pmrow i,.cchips i{width:14px;height:14px;border-radius:4px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4);font-style:normal;font-size:9px;line-height:14px;text-align:center;font-weight:700}
+  .pmap-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}.pal-btn{width:auto!important;padding:10px 16px!important;font-size:14px!important}
+  .pmlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}.pmrow small{opacity:.7}
+  .why{margin-top:8px;font-size:12.5px;line-height:1.5}.why summary{cursor:pointer;font-weight:600;color:#2997ff;list-style:none}.why summary::before{content:'▸ '}.why[open] summary::before{content:'▾ '}
+  .why p{margin:6px 0 0}.why ul{margin:4px 0 0;padding-left:16px}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.cchips span{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:980px;border:1px solid rgba(128,128,128,.35)}.cchips .warn{color:#d9962b;border-color:#d9962b}
+  .cchips i{width:auto;min-width:18px;padding:0 3px}
+  .metrics{margin-top:20px;padding:16px;border-radius:16px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.07)}
+  .mgrid{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.mscore{display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;border:4px solid currentColor;flex:none}
+  .mscore b{font-size:30px;line-height:1}.mscore small{font-size:11px;opacity:.7}.mscore span{font-size:10.5px;opacity:.8;margin-top:2px}
+  .mscore.good,.sbar b.good{color:#2fb35c}.mscore.mid,.sbar b.mid{color:#d9962b}.mscore.low,.sbar b.low{color:#e5484d}
+  .sbars{flex:1;min-width:220px;display:grid;gap:6px}.sbar{display:grid;grid-template-columns:130px 1fr 30px;align-items:center;gap:8px;font-size:12.5px}
+  .sbar i{height:7px;border-radius:9px;background:rgba(128,128,128,.25);overflow:hidden;display:block}.sbar b{display:block;height:100%;background:currentColor;border-radius:9px}.sbar em{font-style:normal;text-align:right;opacity:.8}
+  .mrow{display:grid;grid-template-columns:170px 1fr;gap:10px;font-size:13px;padding:7px 0;border-top:1px solid rgba(128,128,128,.18);line-height:1.45}.pair i{display:inline-block;padding:1px 7px;border-radius:5px;font-style:normal;font-weight:700}
+  .selfcheck{margin-top:10px;font-size:13px;padding:10px 12px;border-radius:12px;background:rgba(41,151,255,.1);line-height:1.5}.selfcheck.ok{background:rgba(47,179,92,.1)}.selfcheck ul{margin:6px 0 0;padding-left:18px}
+  .issues{margin-top:10px;font-size:13px;line-height:1.5}.issues ul{margin:6px 0 0;padding-left:18px}.issues li.high{color:#e5484d}.issues li.medium{color:#d9962b}.issues p{margin:6px 0 0}
+  .mnote{display:block;margin-top:10px;opacity:.6;font-size:11.5px;line-height:1.45}
+  .alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.alt{border:1px solid rgba(128,128,128,.28);border-radius:14px;padding:12px;background:rgba(128,128,128,.06)}.alt.on{border-color:#2997ff}
+  .astrip{display:flex;height:34px;border-radius:9px;overflow:hidden;margin-bottom:8px}.astrip i{flex:1}.alt p{font-size:13px;line-height:1.45;margin:4px 0 10px;opacity:.85}.alt button{width:auto!important;padding:8px 14px!important;font-size:13px!important}
+  @media (max-width:560px){.mrow{grid-template-columns:1fr;gap:2px}.sbar{grid-template-columns:110px 1fr 28px}}
   .ins{margin-top:20px}.ins h4{font-size:15px;margin:20px 0 8px;letter-spacing:.01em}.whylist{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.whylist li{margin-bottom:6px}
   .insc{border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.07);border-radius:14px;padding:12px 14px;margin-bottom:10px}.insc p{margin:6px 0 0;font-size:14px;line-height:1.5}.insc small{display:block;margin-top:6px;opacity:.7;font-size:12px}
   .inh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.inh b{font-size:14.5px}
@@ -1456,13 +1478,61 @@ async function cropObjectJpeg(imgUrl,maskCanvas,det){
   x.globalCompositeOperation='destination-in'; x.drawImage(m,0,0);
   const f=document.createElement('canvas'); f.width=cw; f.height=ch; const fx=f.getContext('2d'); fx.fillStyle='#fff'; fx.fillRect(0,0,cw,ch); fx.drawImage(o,0,0);
   return f.toDataURL('image/jpeg',.9); }
-function _recolorCanvas(cu,hex,mean){
+/* ===== Renk bilimi (istemci): Lab dönüşümü, nesne renklerini ölçme, paleti 3D bölgelerine aktarma ===== */
+const _LIN=new Float32Array(256); for(let i=0;i<256;i++){ const c=i/255; _LIN[i]=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); }
+function _lab(r,g,b){ const R=_LIN[r],G=_LIN[g],B=_LIN[b];
+  const f=t=>t>216/24389?Math.cbrt(t):(24389/27*t+16)/116;
+  const fx=f((.4124564*R+.3575761*G+.1804375*B)/.95047), fy=f(.2126729*R+.7151522*G+.072175*B), fz=f((.0193339*R+.119192*G+.9503041*B)/1.08883);
+  return [116*fy-16,500*(fx-fy),200*(fy-fz)]; }
+function _labRgb(L,a,b){ const fy=(L+16)/116, fx=fy+a/500, fz=fy-b/200, e=216/24389, k=24389/27;
+  const xr=fx**3>e?fx**3:(116*fx-16)/k, yr=L>k*e?fy**3:L/k, zr=fz**3>e?fz**3:(116*fz-16)/k;
+  const X=xr*.95047, Y=yr, Z=zr*1.08883;
+  const g=c=>{ c=Math.max(0,Math.min(1,c)); return Math.round(255*(c<=.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-.055)); };
+  return [g(3.2404542*X-1.5371385*Y-.4985314*Z), g(-.969266*X+1.8760108*Y+.041556*Z), g(.0556434*X-.2040259*Y+1.0572252*Z)]; }
+const _hexLab=h=>_lab(parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16));
+const _labHex=l=>'#'+_labRgb(l[0],l[1],l[2]).map(v=>v.toString(16).padStart(2,'0')).join('');
+const _dE=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+/* Nesne piksellerinden baskın renkler: Lab uzayında k-means (k-means++ başlangıcı, sabit tohum) */
+function measureColorsFrom(src,fg){
+  const d=src.data, N=src.width*src.height, idx=[]; for(let i=0;i<N;i++) if(!fg||fg[i]) idx.push(i);
+  if(idx.length<30) return [];
+  const step=Math.max(1,Math.floor(idx.length/6000)), P=[];
+  for(let t=0;t<idx.length;t+=step){ const k=idx[t]*4; P.push(_lab(d[k],d[k+1],d[k+2])); }
+  let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  const K=Math.min(6,P.length), C=[P[Math.floor(rnd()*P.length)].slice()], D=new Float32Array(P.length).fill(1e9);
+  while(C.length<K){ let s=0; for(let i=0;i<P.length;i++){ D[i]=Math.min(D[i],_dE(P[i],C[C.length-1])**2); s+=D[i]; } let r=rnd()*s, j=0; for(;j<P.length-1&&(r-=D[j])>0;j++); C.push(P[j].slice()); }
+  const A=new Int8Array(P.length);
+  for(let it=0;it<14;it++){ const S2=C.map(()=>[0,0,0,0]);
+    for(let i=0;i<P.length;i++){ let b=0,bd=1e9; for(let c=0;c<C.length;c++){ const q=_dE(P[i],C[c]); if(q<bd){bd=q;b=c;} } A[i]=b; const s=S2[b]; s[0]+=P[i][0]; s[1]+=P[i][1]; s[2]+=P[i][2]; s[3]++; }
+    C.forEach((c,i)=>{ const s=S2[i]; if(s[3]){ c[0]=s[0]/s[3]; c[1]=s[1]/s[3]; c[2]=s[2]/s[3]; } }); }
+  let cl=C.map((c,i)=>({lab:c,n:A.filter(a=>a===i).length})).filter(c=>c.n>0).sort((a,b)=>b.n-a.n);
+  for(let i=0;i<cl.length;i++) for(let j=cl.length-1;j>i;j--) if(_dE(cl[i].lab,cl[j].lab)<10){ const a=cl[i],b=cl[j],t=a.n+b.n; a.lab=a.lab.map((v,k)=>(v*a.n+b.lab[k]*b.n)/t); a.n=t; cl.splice(j,1); }
+  const tot=cl.reduce((s,c)=>s+c.n,0); cl=cl.filter(c=>c.n/tot>=.03); const t2=cl.reduce((s,c)=>s+c.n,0);
+  return cl.slice(0,5).map(c=>({hex:_labHex(c.lab),pct:Math.max(1,Math.round(c.n/t2*100))}));
+}
+/* Ölçülen bölgeler -> palet renkleri eşlemesi. AI'ın regionMap'i varsa o kullanılır, yoksa alan büyüklüğüne göre rol sırası. */
+function buildPmap(measured,palette,regionMap,override){
+  if(!measured||!measured.length||!palette||!palette.length) return null;
+  const hexes=palette.map(c=>c.hex), roleIx=r=>{ const i=palette.findIndex(c=>c.role===r); return i; };
+  const order=[roleIx('ana'),roleIx('ikincil'),roleIx('nötr')>=0?roleIx('nötr'):roleIx('zemin'),roleIx('zemin'),roleIx('vurgu')].map((v,i)=>v>=0?v:Math.min(i,hexes.length-1));
+  const used=new Set();
+  return measured.map((m,rank)=>{ const s=_hexLab(m.hex); let ti=-1, part='';
+    let best=null; (regionMap||[]).forEach(r=>{ const q=_dE(_hexLab(r.source),s); if(q<28&&(!best||q<best.q)) best={q,r}; });
+    if(best){ ti=hexes.indexOf(best.r.target); part=best.r.part||''; }
+    if(ti<0){ ti=order.find(i=>!used.has(i)); if(ti===undefined) ti=order[Math.min(rank,order.length-1)]; }
+    used.add(ti); const to=(override&&override[ti])||hexes[ti];
+    return {from:m.hex,to,pct:m.pct,part,s,d:_hexLab(to)}; });
+}
+function _recolorCanvas(cu,hex,mean,pm){
   const {w,h,fg,src}=cu, out=document.createElement('canvas'); out.width=w; out.height=h;
   const x=out.getContext('2d'), id=x.createImageData(w,h), s=src.data, o=id.data;
   let th=0,ts=0,tl=0; if(hex){ [th,ts,tl]=_hsl(parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)); }
   const rm=cu.rmask;
   for(let i=0;i<w*h;i++){ const k=i*4; o[k+3]=255; if(!fg[i]) continue;
-    if(!hex||(rm&&!rm[i])){ o[k]=s[k]; o[k+1]=s[k+1]; o[k+2]=s[k+2]; continue; }
+    if((!hex&&!pm)||(rm&&!rm[i])){ o[k]=s[k]; o[k+1]=s[k+1]; o[k+2]=s[k+2]; continue; }
+    if(pm){ const p=_lab(s[k],s[k+1],s[k+2]); let mn=1e9; const ds=pm.map(m=>{ const q=Math.hypot((p[0]-m.s[0])*.6,p[1]-m.s[1],p[2]-m.s[2]); if(q<mn) mn=q; return q; });
+      let W=0,L=0,A=0,B=0; for(let q=0;q<pm.length;q++){ const w=Math.exp(-((ds[q]-mn)**2)/60), m=pm[q]; W+=w; L+=w*(m.d[0]+(p[0]-m.s[0])*.85); A+=w*(m.d[1]+(p[1]-m.s[1])*.3); B+=w*(m.d[2]+(p[2]-m.s[2])*.3); }
+      const c=_labRgb(L/W,A/W,B/W); o[k]=c[0]; o[k+1]=c[1]; o[k+2]=c[2]; continue; }
     const [,ss,ll]=_hsl(s[k],s[k+1],s[k+2]);
     const nl=Math.min(.97,Math.max(.04,ll+(tl-mean)*.85));
     const ns=ts*(.45+.55*Math.min(1,ss*1.6+.15));
@@ -1511,7 +1581,7 @@ function mountPhoto(container,imgUrl,hexes,opts={}){
   const rim=new THREE.DirectionalLight(0xfff2e0,.5); rim.position.set(-4,2.5,-3); scene.add(rim);
   const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.22})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
   const pivot=new THREE.Group(); scene.add(pivot);
-  const state={cu:null,meanL:.5,color:opts.color||null,finish:opts.finish||'satin',mesh:[],tex:null,hint:!!opts.hint,mask:opts.mask||null,mode:(opts.mask&&opts.mode==='all')?'all':'obj'};
+  const state={cu:null,meanL:.5,pmap:opts.pmap||null,color:opts.color||null,finish:opts.finish||'satin',mesh:[],tex:null,hint:!!opts.hint,mask:opts.mask||null,mode:(opts.mask&&opts.mode==='all')?'all':'obj'};
   const FIN={mat:[.92,0],satin:[.55,.04],gloss:[.2,.08],metal:[.32,.85]};
   const mats=[];
   function clearMeshes(){ state.mesh.forEach(m=>{ pivot.remove(m); if(m.geometry) m.geometry.dispose(); }); state.mesh=[]; state.glb=null; mats.forEach(m=>m.dispose()); mats.length=0; }
@@ -1595,7 +1665,7 @@ function mountPhoto(container,imgUrl,hexes,opts={}){
     return buf;
   }
   function recolor(){
-    if(!state.cu) return; const cv=_recolorCanvas(state.cu,state.color,state.meanL);
+    if(!state.cu) return; const cv=_recolorCanvas(state.cu,state.color,state.meanL,state.color?null:state.pmap);
     const t=new THREE.CanvasTexture(cv); t.encoding=THREE.sRGBEncoding; t.anisotropy=4; t.flipY=true;
     const wc=_wallCanvas(cv,state.cu);
     const tw=new THREE.CanvasTexture(wc); tw.encoding=THREE.sRGBEncoding; tw.flipY=true;
@@ -1629,7 +1699,8 @@ function mountPhoto(container,imgUrl,hexes,opts={}){
     scene.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); mats.forEach(m=>m.dispose()); if(state.tex) state.tex.dispose();
     renderer.dispose(); try{renderer.forceContextLoss();}catch(e){} if(el.parentNode) el.parentNode.removeChild(el); }
   CLEAN3D.push(dispose);
-  return {setColor:h=>{ state.color=h||null; recolor(); }, setFinish:f=>{ state.finish=f; finish(); }, exportSTL, dispose,
+  return {setColor:h=>{ state.color=h||null; if(h) state.pmap=null; recolor(); }, setPalette:pm=>{ state.pmap=pm||null; state.color=null; recolor(); },
+    sample:()=>{ const c=state.objCu||state.cu; return c?{src:c.src,fg:c.rmask||c.fg}:null; }, setFinish:f=>{ state.finish=f; finish(); }, exportSTL, dispose,
     setMode:m=>{ if(!state.img) return; state.mode=(m==='all'&&state.mask)?'all':'obj'; build(state.img); },
     setMask:c=>{ state.mask=c; if(state.img) build(state.img); }, lastDims:()=>state.lastDims,
     setModel:root=>{ clearMeshes(); state.keepModel=true; const box=new THREE.Box3().setFromObject(root), sz=new THREE.Vector3(), ct=new THREE.Vector3(); box.getSize(sz); box.getCenter(ct);
@@ -1889,7 +1960,7 @@ function renderAnalyze(){
             <span class="badge ${real?'ok':''}">${real?'● Senin analizin':(S.preview?'Örnek: '+esc(S.preview.n):'Örnek palet')}</span>
           </div>
           <div class="viewer-bottom">
-            <div class="colchips"><button data-h="" class="${!S.color?'on':''}" onclick="setObjColor(null)" title="Orijinal renk"><i style="background:conic-gradient(#999,#ddd,#999)"></i>Orijinal</button>${hexes.map(h=>`<button data-h="${h}" class="${S.color===h?'on':''}" onclick="setObjColor('${h}')" title="${h}"><i style="background:${h}"></i></button>`).join('')}</div>
+            <div class="colchips">${real?`<button data-h="__pal" class="${S.pmap?'on':''}" onclick="applyPalette()" title="Paleti nesnenin bölgelerine uygula"><i style="background:conic-gradient(${hexes.join(',')},${hexes[0]})"></i>Palet</button>`:''}<button data-h="" class="${!S.color&&!S.pmap?'on':''}" onclick="setObjColor(null)" title="Orijinal renk"><i style="background:conic-gradient(#999,#ddd,#999)"></i>Orijinal</button>${hexes.map(h=>`<button data-h="${h}" class="${S.color===h?'on':''}" onclick="setObjColor('${h}')" title="${h}"><i style="background:${h}"></i></button>`).join('')}</div>
             <span class="hint-mini">${S.imgDataUrl?`<a onclick="toggleCut()" style="cursor:pointer;text-decoration:underline">${S.cut===false?'Arka planı ayır':'Düz plaka göster'}</a> · <a onclick="toggleML()" style="cursor:pointer;text-decoration:underline">${S.ml?'Basit ayırma':'Gelişmiş ayırma'}</a> · `:''}sürükle: döndür</span>
           </div>
           </div>
@@ -1907,7 +1978,56 @@ function renderAnalyze(){
   </section>`;
 }
 const EVID_L={strong:'Güçlü kanıt',moderate:'Orta düzey kanıt',limited:'Sınırlı kanıt'};
-const FACTOR_L={age:'Yaş grubu',purpose:'Kullanım amacı',place:'Kullanım yeri',mood:'İstenen his',object:'Nesne'};
+const FACTOR_L={age:'Yaş grubu',purpose:'Kullanım amacı',place:'Kullanım yeri',mood:'İstenen his',object:'Nesne',original:'Orijinal renkler',material:'Malzeme',userText:'Senin sözlerin'};
+const SCORE_L=[['harmony','Uyum'],['contrast','Kontrast'],['distinctness','Ayırt edilebilirlik'],['value','Açık-koyu dengesi'],['accessibility','Erişilebilirlik']];
+const scoreCls=v=>v>=75?'good':v>=50?'mid':'low';
+function metricsHtml(m,d){
+  if(!m||!m.scores) return '';
+  const sc=d&&d.selfCheck, sc0=sc&&sc.revised?`<div class="selfcheck">🔍 AI kendi önerisini ölçüm motoruyla denetledi ve düzeltti: <b>${sc.before} → ${sc.after}</b>${(sc.fixed||[]).length?`<ul>${sc.fixed.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:(sc?`<div class="selfcheck ok">✓ AI önerisi ölçüm motorunun denetiminden ilk seferde geçti.</div>`:'');
+  const bars=SCORE_L.map(([k,l])=>`<div class="sbar"><span>${l}</span><i><b class="${scoreCls(m.scores[k])}" style="width:${m.scores[k]}%"></b></i><em>${m.scores[k]}</em></div>`).join('');
+  const bp=m.bestPair?`<div class="mrow"><b>En iyi okunabilirlik çifti</b><span class="pair"><i style="background:${m.bestPair.colors[0]};color:${m.bestPair.colors[1]}">Aa</i> ${m.bestPair.ratio}:1 · WCAG ${esc(m.bestPair.wcag)}</span></div>`:'';
+  const iss=(m.issues||[]).length?`<div class="issues"><b>Dikkat edilmesi gerekenler</b><ul>${m.issues.map(i=>`<li class="${i.severity}">${esc(i.text)}</li>`).join('')}</ul>${d&&d.tradeoffs?`<p><b>AI’ın gerekçesi:</b> ${esc(d.tradeoffs)}</p>`:''}</div>`:'';
+  return `<div class="metrics"><h4>Renk bilimi karnesi</h4>
+    <div class="mgrid"><div class="mscore ${scoreCls(m.scores.overall)}"><b>${m.scores.overall}</b><small>/100</small><span>Genel puan</span></div><div class="sbars">${bars}</div></div>
+    <div class="mrow"><b>Uyum türü</b><span>${esc(m.harmony.label)} — ${esc(m.harmony.note)}</span></div>
+    <div class="mrow"><b>Sıcaklık</b><span>${esc(m.temperatureBalance)} · açıklık aralığı ${m.lightnessRange} L*</span></div>
+    ${bp}
+    ${m.fidelity?`<div class="mrow"><b>Orijinale göre</b><span>${esc(m.fidelity.label)} (ortalama ΔE ${m.fidelity.avgDeltaE})</span></div>`:''}
+    ${sc0}${iss}
+    <small class="mnote">Ölçümler CIELAB / CIEDE2000 renk farkı, WCAG 2 kontrast oranı ve renk körlüğü simülasyonu ile hesaplanır. ΔE 2’nin altı fark edilmez, 10’un üstü açıkça farklıdır.</small></div>`;
+}
+function pmapLegend(){
+  const pm=S.pmap; if(!pm) return '';
+  return pm.map(x=>`<div class="pmrow"><i style="background:${x.from}"></i><span>→</span><i style="background:${x.to}"></i><small>${x.part?esc(x.part)+' · ':''}%${x.pct}</small></div>`).join('');
+}
+function measuredHtml(d,r){
+  const ms=(d&&d.measured)||[]; if(!ms.length) return '';
+  return `<div class="measured"><h4>Fotoğraftaki gerçek renkler <small>(piksellerden ölçüldü)</small></h4>
+    <div class="mbar">${ms.map(m=>`<i style="background:${m.hex};flex:${m.pct}" title="${m.hex} · %${m.pct}"></i>`).join('')}</div>
+    <div class="mlist">${ms.map(m=>`<span><i style="background:${m.hex}"></i>${m.hex} · %${m.pct}</span>`).join('')}</div>
+    <div class="pmap-box"><button class="btn-save secondary pal-btn" onclick="applyPalette()">🎨 Paleti 3D nesneye uygula</button>
+    <div id="pmapLegend" class="pmlegend">${pmapLegend()}</div></div></div>`;
+}
+function whyHtml(c,mc){
+  const w=c.why||{}; const dr=(w.drivers||[]).map(x=>`<li><b>${esc(FACTOR_L[x.factor]||x.factor)}:</b> ${esc(x.effect)}</li>`).join('');
+  const chips=mc?`<div class="cchips"><span>${esc(mc.family)}</span><span>${esc(mc.temperature)}</span><span>${esc(mc.lightness)} · L* ${mc.lch[0]}</span><span>doygunluk ${esc(mc.chroma)} · C* ${mc.lch[1]}</span>
+    <span title="Bu renk üstünde en okunaklı yazı rengi"><i style="background:${c.hex};color:${mc.text.best}">Aa</i> ${mc.text.bestRatio}:1</span>
+    ${mc.nearestOriginal?`<span title="Fotoğraftaki en yakın renk"><i style="background:${mc.nearestOriginal.hex}"></i> orijinalden ΔE ${mc.nearestOriginal.deltaE}</span>`:''}
+    ${mc.printRisk!=='düşük'?`<span class="warn">baskı riski: ${esc(mc.printRisk)}</span>`:''}</div>`:'';
+  if(!w.psychology&&!dr&&!chips) return '';
+  return `<details class="why"><summary>Neden bu renk?</summary>
+    ${w.psychology?`<p><b>Psikolojik etki:</b> ${esc(w.psychology)}</p>`:''}
+    ${dr?`<p><b>Seçimlerin bu rengi nasıl şekillendirdi:</b></p><ul>${dr}</ul>`:''}
+    ${w.harmony?`<p><b>Uyum:</b> ${esc(w.harmony)}</p>`:''}
+    ${w.perception?`<p><b>Işıkta ve malzemede:</b> ${esc(w.perception)}</p>`:''}
+    ${w.rejected?`<p><b>Neden başka bir renk değil:</b> ${esc(w.rejected)}</p>`:''}
+    ${chips}</details>`;
+}
+function altHtml(d){
+  const al=(d&&d.alternatives)||[]; if(!al.length) return '';
+  return `<h4>Alternatif paletler</h4><div class="alts">${al.map((a,i)=>`<div class="alt ${S.pmapAlt===i?'on':''}"><div class="astrip">${a.colors.map(h=>`<i style="background:${h}" title="${h}"></i>`).join('')}</div>
+    <b>${esc(a.title)}</b><p>${esc(a.rationale)}</p><button class="btn-save secondary" onclick="applyPalette(${i})">3D’de dene</button></div>`).join('')}</div>`;
+}
 function insightsHtml(d){
   if(!d) return '';
   const why=(d.why||[]).map(w=>`<li><b>${esc(FACTOR_L[w.factor]||'')}</b>${w.factor?' — ':''}${esc(w.insight)}</li>`).join('');
@@ -1925,15 +2045,19 @@ function insightsHtml(d){
 }
 function renderResult(){
   const r=S.result, ai=r.ai||{}, d=r.details;
-  const sw=r.palette.map(c=>`<div class="swatch"><div class="fill" style="background:${c.hex}"></div><div class="meta"><div class="name">${esc(c.name)}${c.role?` <em>${esc(c.role)}</em>`:''}</div>${c.meaning?`<div class="mean">${esc(c.meaning)}</div>`:''}${c.shade?`<div class="shade"><b>Ton nüansı:</b> ${esc(c.shade)}</div>`:''}${c.usage?`<div class="shade"><b>Nerede:</b> ${esc(c.usage)}</div>`:''}</div></div>`).join('');
+  const mcs=(d&&d.metrics&&d.metrics.colors)||[];
+  const sw=r.palette.map(c=>`<div class="swatch"><div class="fill" style="background:${c.hex}"></div><div class="meta"><div class="name">${esc(c.name)}${c.role?` <em>${esc(c.role)}</em>`:''}</div>${c.meaning?`<div class="mean">${esc(c.meaning)}</div>`:''}${c.shade?`<div class="shade"><b>Ton nüansı:</b> ${esc(c.shade)}</div>`:''}${c.usage?`<div class="shade"><b>Nerede:</b> ${esc(c.usage)}</div>`:''}${whyHtml(c,mcs.find(x=>x.hex===c.hex))}</div></div>`).join('');
   const dm=r.dimensions;
   return `
   <div class="result-wrap glass rv in">
     <h3 style="font-size:22px;">Sonuç</h3>
     ${ai.objectType||ai.descriptionTr?`<div class="ai-box"><b>Algılanan:</b> ${esc(ai.objectType||'')}${ai.descriptionTr?' — '+esc(ai.descriptionTr):''}${ai.mood?`<br><b>Ruh hali:</b> ${esc(ai.mood)}`:''}${dm?`<br><b>Ölçü:</b> ${[dm.w,dm.h,dm.d].filter(Boolean).join(' × ')} cm`:''}</div>`:''}
+    ${measuredHtml(d,r)}
     <div class="swatches">${sw}</div>
-    <div class="ai-summary">${esc(r.summary)}</div>
-    ${insightsHtml(d)}
+    <div class="ai-summary">${esc(r.summary)}${d&&d.strategy?`<br><br><b>Strateji:</b> ${esc(d.strategy)}`:''}</div>
+    ${metricsHtml(d&&d.metrics,d)}
+    ${altHtml(d)}
+    ${insightsHtml(d&&d.why?d:null)}
     ${(r.tips&&r.tips.length)?`<div class="tips"><b>Uygulama ipuçları</b><ul>${r.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
     ${r.contrastNote?`<div class="tips" style="margin-top:10px"><b>Okunabilirlik</b><br>${esc(r.contrastNote)}</div>`:''}
     ${r.engine==='rules'?`<div class="tips" style="margin-top:10px;opacity:.7">Not: AI şu an yanıt vermedi, palet yerleşik renk psikolojisi motoruyla üretildi.</div>`:''}
@@ -1964,7 +2088,7 @@ function mountStage(){
   const el=document.getElementById('stage3d'); if(!el) return; checkM3d();
   const url=curImg()||sampleObjectUrl(currentHexes());
   const mk=(S.objMask&&S.viewIdx<0&&!S.preview)?S.objMask:null;
-  STAGE=mountPhoto(el,url,currentHexes(),{onReady:()=>applyM3d(),color:S.color,finish:S.finish,cut:S.cut!==false,mask:mk,mode:S.viewMode,ml:S.detecting?false:(S.ml?'force':undefined),onStatus:m=>toast(m),onFallback:()=>toast('Arka plan net ayrılamadı; ürün plaka olarak gösteriliyor.')});
+  STAGE=mountPhoto(el,url,currentHexes(),{onReady:()=>applyM3d(),pmap:S.color?null:S.pmap,color:S.color,finish:S.finish,cut:S.cut!==false,mask:mk,mode:S.viewMode,ml:S.detecting?false:(S.ml?'force':undefined),onStatus:m=>toast(m),onFallback:()=>toast('Arka plan net ayrılamadı; ürün plaka olarak gösteriliyor.')});
 }
 async function loadGLB(buf){
   if(!THREE.GLTFLoader){ await new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'; sc.onload=ok; sc.onerror=()=>no(new Error('3D yükleyici açılamadı.')); document.head.appendChild(sc); }); }
@@ -1986,7 +2110,21 @@ async function generate3D(){
   }catch(e){ S.m3d=null; toast(e.message||'3D üretilemedi.'); render(); }
 }
 window.generate3D=generate3D; window.toggleM3d=toggleM3d;
-function setObjColor(h){ S.color=h; if(STAGE) STAGE.setColor(h); document.querySelectorAll('.colchips button').forEach(b=>b.classList.toggle('on',(b.dataset.h||'')===(h||''))); }
+function setObjColor(h){ S.color=h; S.pmap=null; S.pmapAlt=null; if(STAGE){ if(STAGE.setPalette&&!h) STAGE.setPalette(null); STAGE.setColor(h); } syncPalUi(); document.querySelectorAll('.colchips button').forEach(b=>b.classList.toggle('on',(b.dataset.h||'')===(h||''))); }
+function syncPalUi(){ const lg=document.getElementById('pmapLegend'); if(lg) lg.innerHTML=pmapLegend(); document.querySelectorAll('.alt').forEach((e,i)=>e.classList.toggle('on',S.pmapAlt===i)); }
+function applyPalette(alt){
+  const r=S.result; if(!r||!r.palette) return toast('Önce analiz et.');
+  if(!r.details) r.details={}; const d=r.details;
+  if(!(d.measured&&d.measured.length)){ const sm=STAGE&&STAGE.sample&&STAGE.sample(); if(sm) d.measured=measureColorsFrom(sm.src,sm.fg); }
+  const ov=(alt!=null&&d.alternatives&&d.alternatives[alt])?d.alternatives[alt].colors:null;
+  const pm=buildPmap(d.measured,r.palette,d.regionMap,ov); if(!pm) return toast('Nesnenin renkleri ölçülemedi.');
+  S.pmap=pm; S.pmapAlt=alt==null?null:alt; S.color=null;
+  if(STAGE&&STAGE.setPalette) STAGE.setPalette(pm);
+  document.querySelectorAll('.colchips button').forEach(b=>b.classList.toggle('on',b.dataset.h==='__pal')); syncPalUi();
+  const st=document.getElementById('stage3d'); if(st&&alt!=null) st.scrollIntoView({behavior:'smooth',block:'center'});
+  toast(ov?'Alternatif palet 3D nesneye uygulandı.':'Palet, nesnenin her renk bölgesine dokusu korunarak uygulandı.');
+}
+window.applyPalette=applyPalette;
 function setFinish(f){ S.finish=f; if(STAGE) STAGE.setFinish(f); document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.f===f)); }
 function toggleCut(){ S.cut=!(S.cut!==false); render(); }
 function toggleML(){ S.ml=!S.ml; render(); }
@@ -2014,7 +2152,7 @@ function onFileChosen(ev){
       S.imgBase64=S.imgDataUrl.split(',')[1];
       S.imgMediaType='image/jpeg';
       S.result=null; S.currentAnalysisId=null; S.viewIdx=-1; S.isPublic=false;
-      S.m3d=null; S.detect=null; S.objMask=null; S.viewMode='all'; S.detectNote=''; S.instr=''; if(S.dimsAI){ S.dims={w:'',h:'',d:''}; S.dimsAI=false; }
+      S.m3d=null; S.pmap=null; S.pmapAlt=null; S.detect=null; S.objMask=null; S.viewMode='all'; S.detectNote=''; S.instr=''; if(S.dimsAI){ S.dims={w:'',h:'',d:''}; S.dimsAI=false; }
       render(); if(AUTH) runDetect();
     };
     img.src=e.target.result;
@@ -2032,13 +2170,14 @@ async function runAnalysis(){
   try{
     let aiImg=S.imgBase64, aiType=S.imgMediaType, keep={};
     if(S.objMask&&S.detect){ try{ const cj=await cropObjectJpeg(S.imgDataUrl,S.objMask,S.detect); aiImg=cj.split(',')[1]; aiType='image/jpeg'; keep={detect:S.detect,objectMask:maskToPng(S.objMask)}; }catch(e){} }
+    let measured=[]; try{ const sm=S.viewIdx<0&&STAGE&&STAGE.sample&&STAGE.sample(); if(sm) measured=measureColorsFrom(sm.src,sm.fg); }catch(e){}
     const data=await api('/api/analyze',{method:'POST',body:{
-      ...keep, imageBase64:aiImg,mediaType:aiType,
+      ...keep, measuredColors:measured, imageBase64:aiImg,mediaType:aiType,
       age:S.prefs.age,purpose:S.prefs.purpose,place:S.prefs.place,moods:S.moods||[],moodText:S.moodText||'',save:true,
       lang:LANG, dimensions:dimsOut(), imageDataUrl:S.imgDataUrl.length<850000?S.imgDataUrl:undefined,
       extraImages:S.extra.map(e=>({dataUrl:e.dataUrl,label:e.label})) }});
     S.result=data; S.currentAnalysisId=data.analysisId; S.preview=null; S.isPublic=false; S.refineText='';
-    S.finish=data.finish||'satin'; S.color=null; S.viewIdx=-1; /* önce yüklenen görsel olduğu gibi görünsün; palet rengi chip ile denenir */
+    S.finish=data.finish||'satin'; S.color=null; S.pmap=null; S.pmapAlt=null; S.viewIdx=-1; /* önce yüklenen görsel olduğu gibi görünsün; palet rengi chip ile denenir */
     render();
     setTimeout(()=>{ const r=document.querySelector('.result-wrap'); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'}); },300);
   }catch(e){
@@ -2067,7 +2206,7 @@ async function refineDesign(){
   const btn=document.getElementById('refineBtn'); if(btn){ btn.disabled=true; btn.innerHTML='<span class="loading-spinner"></span>Güncelleniyor'; }
   try{
     const data=await api(`/api/analyze/${S.currentAnalysisId}/refine`,{method:'POST',body:{request:txt,lang:LANG,dimensions:dimsOut()}});
-    S.result={...S.result,...data,ai:S.result.ai}; S.finish=data.finish||S.finish; S.color=null; S.refineText='';
+    S.result={...S.result,...data,ai:S.result.ai}; S.finish=data.finish||S.finish; S.color=null; S.pmap=null; S.pmapAlt=null; S.refineText='';
     render(); toast('Tasarım güncellendi.');
     setTimeout(()=>{ const r=document.querySelector('.result-wrap'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'}); },250);
   }catch(e){ toast(e.message); render(); }
@@ -2081,7 +2220,8 @@ async function openDesign(id){
     S.extra=(d.images_extra||[]).map(e=>({dataUrl:e.dataUrl,label:e.label})); S.viewIdx=-1;
     S.dims={w:(d.dimensions&&d.dimensions.w)||'',h:(d.dimensions&&d.dimensions.h)||'',d:(d.dimensions&&d.dimensions.d)||''};
     S.prefs={age:d.age_group,purpose:d.purpose,place:d.place}; S.moods=det.moods||[]; S.moodText=det.moodText||'';
-    S.result={analysisId:d.id,ai:{objectType:d.ai_object_type,descriptionTr:d.ai_description,mood:det.mood},palette:d.palette,summary:d.summary,finish:det.finish||'satin',tips:det.tips||[],contrastNote:det.contrastNote||'',engine:det.why?'ai':'rules',details:det.why?det:null,dimensions:d.dimensions};
+    S.result={analysisId:d.id,ai:{objectType:d.ai_object_type,descriptionTr:d.ai_description,mood:det.mood},palette:d.palette,summary:d.summary,finish:det.finish||'satin',tips:det.tips||[],contrastNote:det.contrastNote||'',engine:det.why?'ai':'rules',details:(det.why||det.metrics)?det:null,dimensions:d.dimensions};
+    S.pmap=null; S.pmapAlt=null;
     S.currentAnalysisId=d.id; S.isPublic=!!d.is_public; S.finish=det.finish||'satin'; S.color=null; S.preview=null; S.refineText='';
     S.detect=det.detect||null; S.objMask=null; S.viewMode='all'; S.detectNote=''; S.dimsAI=false;
     if(S.detect&&det.objectMask){ try{ S.objMask=await pngToMask(det.objectMask); }catch(e){} }
