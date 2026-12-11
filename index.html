@@ -962,7 +962,7 @@ async function submitForgot(){
   const email=document.getElementById('forgotEmail').value.trim();
   if(!email) return showAuthError('E-posta gerekli.');
   setAuthLoading(true);
-  try{ await api('/api/auth/forgot',{method:'POST',body:{email}}); setAuthLoading(false,'Bağlantı Gönder'); showAuthInfo('Bu e-posta kayıtlıysa sıfırlama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.'); }
+  try{ await api('/api/auth/forgot',{method:'POST',body:{email}}); setAuthLoading(false,'Bağlantı Gönder'); if(CONFIG.mailEnabled===false) showAuthError('Sunucuda e-posta gönderimi henüz ayarlanmadı, sıfırlama maili gönderilemiyor. Lütfen site yöneticisine haber ver.'); else showAuthInfo('Bu e-posta kayıtlıysa sıfırlama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.'); }
   catch(e){ setAuthLoading(false,'Bağlantı Gönder'); showAuthError(e.message); }
 }
 window.submitForgot=submitForgot;
@@ -1353,8 +1353,10 @@ function _cutout(img,cut,maskImg){
     const morph=(src,grow)=>{ const o=src.slice(); for(let j=0;j<h;j++) for(let i=0;i<w;i++){ const p=j*w+i;
       const n=[i>0?src[p-1]:(grow?0:1), i<w-1?src[p+1]:(grow?0:1), j>0?src[p-w]:(grow?0:1), j<h-1?src[p+w]:(grow?0:1)];
       if(grow){ if(!src[p]&&(n[0]||n[1]||n[2]||n[3])) o[p]=1; } else { if(src[p]&&(!n[0]||!n[1]||!n[2]||!n[3])) o[p]=0; } } return o; };
-    for(let it=0;it<8;it++) fg=morph(fg,true);
-    for(let it=0;it<8;it++) fg=morph(fg,false);
+    // yarıçap görüntüye orantılı: fazlası kanat/kulp ile gövde arasındaki boşlukları doldurup şekli topaklaştırır
+    const CL=Math.max(2,Math.min(8,Math.round(Math.min(w,h)*.012)));
+    for(let it=0;it<CL;it++) fg=morph(fg,true);
+    for(let it=0;it<CL;it++) fg=morph(fg,false);
     // kapalı iç boşlukları doldur (kenara bağlı olmayan "arka plan" parçaları)
     { const out=new Uint8Array(N), s3=[]; const seed=p=>{ if(!fg[p]&&!out[p]){ out[p]=1; s3.push(p); } };
       for(let i=0;i<w;i++){ seed(i); seed((h-1)*w+i); } for(let j=0;j<h;j++){ seed(j*w); seed(j*w+w-1); }
@@ -1370,16 +1372,37 @@ function _cutout(img,cut,maskImg){
       if(inside){ const cx=Math.min(Math.max(i,mx+r),w-mx-r), cy=Math.min(Math.max(j,my+r),h-my-r); inside=((i-cx)**2+(j-cy)**2)<=r*r; }
       fg[j*w+i]=inside?1:0; }
   }
-  // kalınlık: her satırdaki gerçek genişliğe göre yuvarlak (eliptik) kesit
-  const dep=new Float32Array(N), colD=new Float32Array(N), cap=Math.max(w,h)*.30;
-  for(let j=0;j<h;j++){ let i=0; while(i<w){ if(!fg[j*w+i]){ i++; continue; } const st=i; while(i<w&&fg[j*w+i]) i++;
-    const half=(i-st)/2, cx=(st+i-1)/2, a=Math.min(half*.95,cap);
-    for(let k=st;k<i;k++){ const u=(k-cx)/Math.max(half,.5); dep[j*w+k]=a*Math.sqrt(Math.max(0,1-u*u)); } } }
-  // üst/alt kenarlar da yuvarlansın (sütun bazlı sınır)
-  for(let i=0;i<w;i++){ let j=0; while(j<h){ if(!fg[j*w+i]){ j++; continue; } const st=j; while(j<h&&fg[j*w+i]) j++;
-    const half=(j-st)/2, cy=(st+j-1)/2;
-    for(let k=st;k<j;k++){ const u=(k-cy)/Math.max(half,.5); colD[k*w+i]=Math.sqrt(Math.max(0,1-u*u)); } } }
-  for(let i=0;i<N;i++) if(fg[i]) dep[i]*=Math.sqrt(colD[i]);
+  // kalınlık: her noktanın kendi parçasının yarıçapına göre yuvarlak kesit.
+  // Satır genişliği kullanılırsa gövdeye yapışık kanat/kulp gibi ince parçalar şişip topak olur;
+  // bunun yerine sınıra uzaklık (EDT) + o parçanın orta ekseninden gelen yerel yarıçap kullanılır.
+  const dep=new Float32Array(N), cap=Math.max(w,h)*.30, INF=1e12;
+  const D=new Float32Array(N);
+  { const f=new Float64Array(Math.max(w,h)), v=new Int32Array(Math.max(w,h)), z=new Float64Array(Math.max(w,h)+1), dd=new Float64Array(Math.max(w,h));
+    const edt1=(n)=>{ let k=0; v[0]=0; z[0]=-INF; z[1]=INF;
+      for(let q=1;q<n;q++){ let sx; while(true){ sx=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); if(sx<=z[k]&&k>0) k--; else break; }
+        if(sx<=z[k]){ v[0]=q; z[0]=-INF; z[1]=INF; k=0; continue; } k++; v[k]=q; z[k]=sx; z[k+1]=INF; }
+      k=0; for(let q=0;q<n;q++){ while(z[k+1]<q) k++; dd[q]=(q-v[k])**2+f[v[k]]; } };
+    // sınır dışı = arka plan; görüntü kenarı da arka plan sayılır
+    for(let i=0;i<w;i++){ for(let j=0;j<h;j++) f[j]=fg[j*w+i]?INF:0; edt1(h); for(let j=0;j<h;j++) D[j*w+i]=dd[j]; }
+    for(let j=0;j<h;j++){ for(let i=0;i<w;i++) f[i]=D[j*w+i]; edt1(w); for(let i=0;i<w;i++){ const p=j*w+i; D[p]=fg[p]?Math.sqrt(dd[i]):0; } }
+    for(let j=0;j<h;j++) for(let i=0;i<w;i++){ const p=j*w+i; if(fg[p]&&(i===0||j===0||i===w-1||j===h-1)) D[p]=Math.min(D[p],1); } }
+  // yerel yarıçap (local thickness): noktayı içeren en büyük iç teğet dairenin yarıçapı.
+  // Daire merkezleri orta eksen (sırt) noktalarıdır; gövde kenarı gövdenin yarıçapını, kanat kendi inceliğini alır.
+  const R=new Float32Array(N);
+  for(let j=0;j<h;j++) for(let i=0;i<w;i++){ const p=j*w+i; if(!fg[p]) continue; const dp=D[p]; R[p]=Math.max(R[p],dp);
+    let ridge=false;
+    for(const [ax,ay] of [[1,0],[0,1],[1,1],[1,-1]]){ const ia=i+ax, ja=j+ay, ib=i-ax, jb=j-ay;
+      const da=(ia>=0&&ia<w&&ja>=0&&ja<h)?D[ja*w+ia]:0, db=(ib>=0&&ib<w&&jb>=0&&jb<h)?D[jb*w+ib]:0;
+      if(dp>=da&&dp>=db){ ridge=true; break; } }
+    if(!ridge||dp<1) continue;
+    const r=Math.ceil(dp), r2=dp*dp;
+    for(let y=Math.max(0,j-r);y<=Math.min(h-1,j+r);y++) for(let x=Math.max(0,i-r);x<=Math.min(w-1,i+r);x++){
+      const q=y*w+x; if(fg[q]&&R[q]<dp&&(x-i)*(x-i)+(y-j)*(y-j)<r2) R[q]=dp; } }
+  // R'yi biraz yumuşat (sırt kırıklarından gelen basamakları azaltır), sonra yuvarlak kesit
+  for(let k=0;k<10;k++){ const o=R.slice(); for(let j=1;j<h-1;j++) for(let i=1;i<w-1;i++){ const p=j*w+i; if(!fg[p]) continue;
+    let s2=o[p]*2, n2=2; for(const q of [p-1,p+1,p-w,p+w]) if(fg[q]){ s2+=o[q]; n2++; } R[p]=Math.max(D[p],s2/n2); } }
+  for(let p=0;p<N;p++) if(fg[p]){ const r=Math.max(R[p],.5), d=Math.min(D[p],r), a=Math.min(r*.95,cap)/r;
+    dep[p]=a*Math.sqrt(Math.max(0,r*r-(r-d)*(r-d))); }
   // yumuşat
   for(let k=0;k<3;k++){ const o=dep.slice(); for(let j=1;j<h-1;j++) for(let i=1;i<w-1;i++){ const p=j*w+i; if(!fg[p]) continue; dep[p]=(o[p]*4+o[p-1]+o[p+1]+o[p-w]+o[p+w])/8; } }
   return {w,h,fg,dep,src:id,fitted:ok,bgSd};
@@ -1590,7 +1613,7 @@ function mountPhoto(container,imgUrl,hexes,opts={}){
     const P=new Float32Array(w*h*3), PB=new Float32Array(w*h*3), UV=new Float32Array(w*h*2), UVB=new Float32Array(w*h*2);
     for(let j=0;j<h;j++) for(let i=0;i<w;i++){ const p=j*w+i, x=(i/(w-1)-.5)*Wd, y=(.5-j/(h-1))*Hd, z=dep[p]*zs;
       P[p*3]=x; P[p*3+1]=y; P[p*3+2]=z; PB[p*3]=x; PB[p*3+1]=y; PB[p*3+2]=-z;
-      const u=(i+.5)/w, v=1-(j+.5)/h; UV[p*2]=u; UV[p*2+1]=v; UVB[p*2]=1-u; UVB[p*2+1]=v; }
+      const u=(i+.5)/w, v=1-(j+.5)/h; UV[p*2]=u; UV[p*2+1]=v; UVB[p*2]=u; UVB[p*2+1]=v; }
     const cell=new Uint8Array(w*h), idxF=[], idxB=[];
     for(let j=0;j<h-1;j++) for(let i=0;i<w-1;i++){ const a=j*w+i; if(fg[a]&&fg[a+1]&&fg[a+w]&&fg[a+w+1]){ cell[a]=1; const b=a+1,c=a+w,d=c+1; idxF.push(a,c,b,b,c,d); idxB.push(a,b,c,b,d,c); } }
     // yan duvarlar: ön ve arka yüzü kapatır (siyah yan yüz olmaz, STL kapalı olur)
